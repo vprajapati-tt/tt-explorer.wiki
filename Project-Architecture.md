@@ -10,6 +10,8 @@ Since Model-Explorer is built using Python, the majority of TT-Explorer will be 
 
 The following components will be put together:
 
+![ttExplorerArchitecture](https://github.com/user-attachments/assets/f996af27-8b66-4579-a6d6-ded57cbe89d1)
+
 ### [TT-Forge-FE (Front End)](https://github.com/tenstorrent/tt-forge-fe)
 
 TT-Forge FE is *currently* the primary frontend which uses TVM to transform conventional AI models into the MLIR in the TTIR Dialect. 
@@ -47,3 +49,6 @@ Model Explorer is the backbone of the client and visualization of these models. 
 
 These components all work together to provide the TT-Explorer platform. 
 
+## Client-Host Design Paradigm
+
+Since performance traces and execution rely on Silicon machines, there is a push to decouple the execution and MLIR-environment heavy aspects of TT-Explorer onto some host device and have a lightweight client API that uses the REST endpoint provided by TT-Adapter to leverage the host device without having to constantly be on said host. This is very useful for cloud development (as is common Tenstorrent). In doing so, TT-Explorer is a project that can be spun up in either a `tt-mlir` environment, or without one. The lightweight python version of TT-Explorer provides a set of utilities that call upon and visualize models from the host, the host will create the server and serve the API to be consumed.
